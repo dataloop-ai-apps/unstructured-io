@@ -1,0 +1,185 @@
+{
+  "displayName": "File Transform",
+  "name": "unstructured-file-transform",
+  "description": "File Transform partitions, chunks and embeds documents with Unstructured and writes the chunks with their embeddings next to the source item.",
+  "scope": "project",
+  "version": "0.0.1",
+  "attributes": {
+    "Provider": "Unstructured",
+    "Category": "Application",
+    "Deployed By": "Unstructured",
+    "License": "Apache 2.0",
+    "Media Type": ["Text"],
+    "Application Type": ["Pipeline Node"],
+    "Hub": ["DDOE"]
+  },
+  "codebase": {
+    "type": "git",
+    "gitUrl": "https://github.com/dataloop-ai-apps/unstructured-io",
+    "gitTag": "0.0.1"
+  },
+  "components": {
+    "pipelineNodes": [
+      {
+        "invoke": {
+          "type": "function",
+          "namespace": "file-transform-service.file-transform-module.transform_file"
+        },
+        "name": "File Transform",
+        "categories": ["Unstructured.io"],
+        "displayName": "File Transform",
+        "description": "Partitions, chunks and embeds the document with Unstructured and writes the chunks with their embeddings as a derived item.",
+        "scope": "project",
+        "icon": "icon-dl-unstucturedio",
+        "configuration": {
+          "fields": [
+            {
+              "name": "name",
+              "title": "Node Name",
+              "props": {
+                "title": true,
+                "type": "string",
+                "default": "File Transform",
+                "required": true,
+                "placeholder": "Insert node name"
+              },
+              "rules": [
+                {
+                  "type": "required",
+                  "effect": "error"
+                }
+              ],
+              "widget": "dl-input"
+            },
+            {
+              "name": "strategy",
+              "title": "Partition strategy",
+              "props": {
+                "title": true,
+                "type": "string",
+                "default": "vlm",
+                "required": true,
+                "tooltip": "Applies to PDFs, images and PowerPoint. Other formats are always read from their text layer.",
+                "options": [
+                  {
+                    "value": "fast",
+                    "label": "fast (text layer only)"
+                  },
+                  {
+                    "value": "hi_res",
+                    "label": "hi_res (layout detection)"
+                  },
+                  {
+                    "value": "vlm",
+                    "label": "vlm (vision model reads pages)"
+                  }
+                ]
+              },
+              "rules": [
+                {
+                  "type": "required",
+                  "effect": "error"
+                }
+              ],
+              "widget": "dl-select"
+            },
+            {
+              "name": "max_characters",
+              "title": "Chunk size (characters)",
+              "props": {
+                "title": true,
+                "type": "number",
+                "default": 2000,
+                "required": true,
+                "tooltip": "Maximum length of a chunk. Chunks follow the document's sections.",
+                "options": [
+                  {
+                    "value": 1000,
+                    "label": "1000"
+                  },
+                  {
+                    "value": 1500,
+                    "label": "1500"
+                  },
+                  {
+                    "value": 2000,
+                    "label": "2000"
+                  },
+                  {
+                    "value": 3000,
+                    "label": "3000"
+                  }
+                ]
+              },
+              "rules": [
+                {
+                  "type": "required",
+                  "effect": "error"
+                }
+              ],
+              "widget": "dl-select"
+            }
+          ]
+        }
+      }
+    ],
+    "modules": [
+      {
+        "name": "file-transform-module",
+        "entryPoint": "nodes/file_transform/file_transform.py",
+        "className": "FileTransform",
+        "computeConfig": "file-transform-service",
+        "integrations": ["unstructuredApiKey"],
+        "functions": [
+          {
+            "name": "transform_file",
+            "displayName": "File Transform",
+            "description": "Partitions, chunks and embeds a document with Unstructured.",
+            "input": [
+              {
+                "type": "Item",
+                "name": "item"
+              }
+            ],
+            "output": [
+              {
+                "type": "Item",
+                "name": "item"
+              }
+            ],
+            "displayIcon": "icon-dl-unstucturedio"
+          }
+        ]
+      }
+    ],
+    "computeConfigs": [
+      {
+        "name": "file-transform-service",
+        "moduleName": "file-transform-module",
+        "executionTimeout": 3600,
+        "runtime": {
+          "podType": "regular-s",
+          "runnerImage": "hub.dataloop.ai/dtlpy-runner-images/cpu:python3.12_opencv",
+          "numReplicas": 1,
+          "concurrency": 5,
+          "autoscaler": {
+            "type": "rabbitmq",
+            "minReplicas": 0,
+            "maxReplicas": 1,
+            "queueLength": 10
+          }
+        }
+      }
+    ],
+    "integrations": [
+      {
+        "to": "Unstructured",
+        "key": "unstructuredApiKey",
+        "env": "UNSTRUCTURED_API_KEY",
+        "type": "key_value",
+        "description": "API key of the Unstructured Transform account",
+        "displayName": "Unstructured API key"
+      }
+    ]
+  }
+}
