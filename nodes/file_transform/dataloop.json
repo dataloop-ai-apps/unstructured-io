@@ -59,7 +59,7 @@
                 "type": "string",
                 "default": "vlm",
                 "required": true,
-                "tooltip": "Applies to PDFs, images and PowerPoint. Other formats are always read from their text layer.",
+                "tooltip": "Works with every supported format. Text formats such as HTML give the same result with every strategy.",
                 "options": [
                   {
                     "value": "fast",
