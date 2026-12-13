@@ -24,7 +24,7 @@ This repository provides the **File Transform** pipeline node, which prepares do
 
   | Setting | Options | Default | Notes |
   | --- | --- | --- | --- |
-  | Partition strategy | `fast`, `hi_res`, `vlm` | `vlm` | Can be set for any of the 70+ formats. It changes the result for files with a page layout or pictures, such as PDFs, images and PowerPoint; a text format such as HTML gives the same result with every strategy. Only `vlm` describes charts and pictures. |
+  | Partition strategy | `fast`, `hi_res`, `vlm` | `vlm` | Works with all 70+ formats. Only `vlm` describes charts and pictures. |
   | Chunk size (characters) | 1000, 1500, 2000, 3000 | 2000 | Maximum chunk length, using Unstructured's `chunk_by_title` strategy. |
 
   - **Chunks item**: `/unstructured/<item id>.json` in the same dataset, named after the ID of the source item. Its `metadata.user.unstructured.source_item_id` points back to the source item. The file is a list with one entry per chunk:

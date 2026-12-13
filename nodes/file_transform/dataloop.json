@@ -2,7 +2,7 @@
   "displayName": "File Transform",
   "name": "unstructured-file-transform",
   "description": "File Transform partitions, chunks and embeds documents with Unstructured and writes the chunks with their embeddings next to the source item.",
-  "scope": "project",
+  "scope": "public",
   "version": "0.0.2",
   "attributes": {
     "Provider": "Unstructured",
@@ -59,7 +59,7 @@
                 "type": "string",
                 "default": "vlm",
                 "required": true,
-                "tooltip": "Works with every supported format. Text formats such as HTML give the same result with every strategy.",
+                "tooltip": "Works with all 70+ supported formats. Only vlm describes charts and pictures.",
                 "options": [
                   {
                     "value": "fast",
