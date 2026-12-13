@@ -6,6 +6,7 @@ This repository provides the **File Transform** pipeline node, which prepares do
 
 - **One node, full preprocessing**: partition, chunk and embed run as a single Unstructured job per document.
 - **PDFs, Office files, HTML, email, images and about 70 other formats**, with a vision-model strategy for scanned and layout-heavy pages.
+- **Charts and pictures described**: with the `vlm` strategy, charts and pictures are described in words and the description becomes part of the chunk text.
 - **Section-aware chunks**: chunks follow the document's titles, and tables keep their HTML structure.
 - **Embeddings included**: every chunk carries an OpenAI `text-embedding-3-small` vector (1536 dimensions).
 - **Traceable output**: the source item records the chunks item, the settings used and the Unstructured job ID.
@@ -23,7 +24,7 @@ This repository provides the **File Transform** pipeline node, which prepares do
 
   | Setting | Options | Default | Notes |
   | --- | --- | --- | --- |
-  | Partition strategy | `fast`, `hi_res`, `vlm` | `vlm` | Applies to PDFs, images and PowerPoint. Other formats are always read from their text layer. |
+  | Partition strategy | `fast`, `hi_res`, `vlm` | `vlm` | Applies to PDFs, images and PowerPoint. Other formats are always read from their text layer. Only `vlm` describes charts and pictures. |
   | Chunk size (characters) | 1000, 1500, 2000, 3000 | 2000 | Maximum chunk length, using Unstructured's `chunk_by_title` strategy. |
 
   - **Chunks item**: `/unstructured/<item id>.json` in the same dataset, named after the ID of the source item. Its `metadata.user.unstructured.source_item_id` points back to the source item. The file is a list with one entry per chunk:
@@ -35,7 +36,7 @@ This repository provides the **File Transform** pipeline node, which prepares do
     | `type` | Element type, for example `CompositeElement` or `Table` |
     | `page_number` | Page of the chunk, `null` for formats without pages |
     | `text` | Chunk text |
-    | `text_as_html` | HTML of the tables in the chunk, `null` when it has none |
+    | `text_as_html` | HTML of the tables in the chunk, `null` when it has none. For a file partitioned with `vlm`: HTML of the whole chunk, with its headings, paragraphs, tables and picture descriptions |
     | `embedding` | 1536-dimension vector |
 
   - **Source item**: `metadata.user.unstructured` holds `chunks_item_id`, `n_chunks`, `characters`, `pages`, `strategy`, `max_characters`, `embedder`, `job_id` and `processed_at`. Queries must be embedded with the model named in `embedder`.
