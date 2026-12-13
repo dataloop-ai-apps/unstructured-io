@@ -3,7 +3,7 @@
   "name": "unstructured-file-transform",
   "description": "File Transform partitions, chunks and embeds documents with Unstructured and writes the chunks with their embeddings next to the source item.",
   "scope": "project",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "attributes": {
     "Provider": "Unstructured",
     "Category": "Application",
@@ -16,7 +16,7 @@
   "codebase": {
     "type": "git",
     "gitUrl": "https://github.com/dataloop-ai-apps/unstructured-io",
-    "gitTag": "0.0.1"
+    "gitTag": "0.0.2"
   },
   "components": {
     "pipelineNodes": [
